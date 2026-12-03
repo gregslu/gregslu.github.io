@@ -3,29 +3,29 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Greg Ślusarski (@gregslu) — Mobile Developer & Indie Maker</title>
-    <meta name="description" content="Digital business card and portfolio of Greg Ślusarski (@gregslu). Mobile app developer crafting iOS and Android applications including Habbbit, PomoKing, and Swohz: AI TV Show Discoveries.">
-    <meta name="keywords" content="Greg Ślusarski, gregslu, Mobile Developer, iOS, Android, Flutter, Indie Maker, Habbbit, PomoKing, Swohz, Movie Recommendation">
+    <title>Greg Ślusarski (@gregslu) — Flutter & Mobile App Developer</title>
+    <meta name="description" content="Portfolio of Greg Ślusarski (@gregslu), Flutter & Mobile App Developer building production iOS and Android apps including Habbbit, PomoKing, and Swohz: AI TV Show Discoveries.">
+    <meta name="keywords" content="Greg Ślusarski, gregslu, Mobile Developer, Flutter Developer, Dart, iOS, Android, Portfolio, Habbbit, PomoKing, Swohz">
     <meta name="author" content="Greg Ślusarski">
     <link rel="canonical" href="https://gregslu.github.io/">
 
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="profile">
-    <meta property="og:title" content="Greg Ślusarski (@gregslu) — Mobile Developer & Indie Maker">
-    <meta property="og:description" content="Personal homepage & digital business card. Creator of Habbbit, PomoKing, and Swohz: AI TV Show Discoveries.">
+    <meta property="og:title" content="Greg Ślusarski (@gregslu) — Flutter & Mobile App Developer">
+    <meta property="og:description" content="Mobile App Developer shipping production iOS & Android apps with Flutter, Dart, and AI integrations. Creator of Habbbit, PomoKing, and Swohz.">
     <meta property="og:url" content="https://gregslu.github.io/">
     <meta property="og:image" content="https://gregslu.github.io/assets/avatar-placeholder.svg">
 
     <!-- Twitter Cards -->
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Greg Ślusarski (@gregslu) — Mobile Developer & Indie Maker">
-    <meta name="twitter:description" content="Personal homepage & digital business card. Creator of Habbbit, PomoKing, and Swohz: AI TV Show Discoveries.">
+    <meta name="twitter:title" content="Greg Ślusarski (@gregslu) — Flutter & Mobile App Developer">
+    <meta name="twitter:description" content="Mobile App Developer shipping production iOS & Android apps with Flutter, Dart, and AI integrations.">
     <meta name="twitter:image" content="https://gregslu.github.io/assets/avatar-placeholder.svg">
 
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
 
     <!-- Tailwind CSS via CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -35,9 +35,9 @@
             theme: {
                 extend: {
                     colors: {
-                        background: '#070b14',
-                        surface: '#0d1322',
-                        'surface-card': '#111827',
+                        background: '#060913',
+                        surface: '#0c1222',
+                        'surface-card': '#10182b',
                         primary: '#38bdf8',
                         accent: '#818cf8',
                         emeraldAccent: '#10b981',
@@ -45,654 +45,859 @@
                     fontFamily: {
                         sans: ['Inter', 'system-ui', 'sans-serif'],
                         display: ['Outfit', 'system-ui', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
                     },
-                    animation: {
-                        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
-                        'float': 'float 6s ease-in-out infinite',
-                    },
-                    keyframes: {
-                        float: {
-                            '0%, 100%': { transform: 'translateY(0px)' },
-                            '50%': { transform: 'translateY(-6px)' },
-                        }
-                    }
                 }
             }
         }
     </script>
 
     <style>
-        /* Ambient noise overlay & custom scrollbar */
         body {
-            background-color: #070b14;
-            color: #f3f4f6;
+            background-color: #060913;
+            color: #e2e8f0;
             overflow-x: hidden;
             font-feature-settings: "cv02", "cv03", "cv04", "cv11";
         }
 
         ::selection {
             background-color: #38bdf8;
-            color: #070b14;
+            color: #060913;
         }
 
-        /* Glassmorphic border glow */
+        /* Subtle architectural grid background */
+        .bg-grid {
+            background-size: 48px 48px;
+            background-image:
+                linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+            mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 60%, transparent 100%);
+            -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 60%, transparent 100%);
+        }
+
+        /* Glassmorphic surface */
         .glass-card {
-            background: rgba(17, 24, 39, 0.65);
+            background: rgba(16, 24, 43, 0.65);
             backdrop-filter: blur(16px);
             -webkit-backdrop-filter: blur(16px);
             border: 1px solid rgba(255, 255, 255, 0.08);
-            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1),
+                        border-color 0.28s ease,
+                        box-shadow 0.28s ease;
         }
 
-        .glass-card:hover {
-            border-color: rgba(56, 189, 248, 0.3);
-            transform: translateY(-2px);
-            box-shadow: 0 12px 30px -10px rgba(56, 189, 248, 0.15);
+        .glass-card-hover:hover {
+            border-color: rgba(56, 189, 248, 0.32);
+            transform: translateY(-3px);
+            box-shadow: 0 20px 40px -15px rgba(2, 6, 23, 0.8), 0 0 24px -8px rgba(56, 189, 248, 0.14);
         }
 
-        /* Radial glow mesh */
-        .glow-mesh {
-            position: fixed;
-            top: 0;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 100vw;
-            height: 100vh;
-            pointer-events: none;
-            z-index: 0;
-            overflow: hidden;
+        /* Gradient headline text */
+        .text-gradient {
+            background: linear-gradient(135deg, #ffffff 0%, #bae6fd 50%, #818cf8 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
         }
 
-        .glow-blob-1 {
-            position: absolute;
-            top: -10%;
-            left: 20%;
-            width: 500px;
-            height: 500px;
-            background: radial-gradient(circle, rgba(56, 189, 248, 0.12) 0%, rgba(56, 189, 248, 0) 70%);
-            border-radius: 50%;
-            filter: blur(60px);
+        /* Scroll reveal */
+        .reveal {
+            opacity: 0;
+            transform: translateY(16px);
+            transition: opacity 0.55s cubic-bezier(0.16, 1, 0.3, 1),
+                        transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
         }
 
-        .glow-blob-2 {
-            position: absolute;
-            top: 30%;
-            right: 15%;
-            width: 450px;
-            height: 450px;
-            background: radial-gradient(circle, rgba(129, 140, 248, 0.1) 0%, rgba(129, 140, 248, 0) 70%);
-            border-radius: 50%;
-            filter: blur(70px);
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
         }
 
-        .glow-blob-3 {
-            position: absolute;
-            bottom: 10%;
-            left: 25%;
-            width: 600px;
-            height: 600px;
-            background: radial-gradient(circle, rgba(16, 185, 129, 0.08) 0%, rgba(16, 185, 129, 0) 70%);
-            border-radius: 50%;
-            filter: blur(80px);
+        @media (prefers-reduced-motion: reduce) {
+            .reveal {
+                opacity: 1;
+                transform: none;
+                transition: none;
+            }
         }
     </style>
 </head>
-<body class="min-h-screen flex flex-col justify-between selection:bg-sky-500 selection:text-slate-950 relative">
+<body class="min-h-screen flex flex-col justify-between relative antialiased">
 
-    <!-- Ambient background glows -->
-    <div class="glow-mesh" aria-hidden="true">
-        <div class="glow-blob-1"></div>
-        <div class="glow-blob-2"></div>
-        <div class="glow-blob-3"></div>
+    <!-- Background Grid & Ambient Glows -->
+    <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden" aria-hidden="true">
+        <div class="absolute inset-0 bg-grid"></div>
+        <div class="absolute -top-32 left-1/4 w-[520px] h-[520px] rounded-full bg-sky-500/10 blur-[110px]"></div>
+        <div class="absolute top-1/3 right-1/6 w-[440px] h-[440px] rounded-full bg-indigo-500/10 blur-[110px]"></div>
+        <div class="absolute bottom-0 left-1/3 w-[520px] h-[400px] rounded-full bg-emerald-500/[0.06] blur-[120px]"></div>
     </div>
 
-    <!-- Interactive Mouse Follower Glow (desktop) -->
-    <div id="cursor-glow" class="hidden md:block fixed w-96 h-96 rounded-full pointer-events-none -translate-x-1/2 -translate-y-1/2 z-0 opacity-40 mix-blend-screen transition-opacity duration-300"
-         style="background: radial-gradient(circle, rgba(56, 189, 248, 0.07) 0%, rgba(0, 0, 0, 0) 70%);" aria-hidden="true">
-    </div>
+    <!-- Interactive Cursor Glow (desktop) -->
+    <div id="cursor-glow"
+         class="hidden md:block fixed w-96 h-96 rounded-full pointer-events-none -translate-x-1/2 -translate-y-1/2 z-0 opacity-50 mix-blend-screen"
+         style="background: radial-gradient(circle, rgba(56, 189, 248, 0.08) 0%, rgba(0, 0, 0, 0) 70%);"
+         aria-hidden="true"></div>
 
-    <!-- Main Container -->
-    <main class="relative z-10 w-full max-w-xl mx-auto px-5 sm:px-6 pt-12 pb-16 flex-grow flex flex-col gap-8">
+    <!-- ================= STICKY TOP NAVBAR ================= -->
+    <header id="navbar" class="sticky top-0 z-40 border-b border-white/[0.06] bg-[#060913]/75 backdrop-blur-xl transition-shadow duration-300">
+        <div class="max-w-5xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-4">
+            <!-- Brand -->
+            <a href="#" class="flex items-center gap-2.5 group">
+                <span class="w-8 h-8 rounded-lg bg-gradient-to-br from-sky-400 to-indigo-500 flex items-center justify-center text-slate-950 font-display font-extrabold text-xs tracking-tight shadow-md shadow-sky-500/20 group-hover:scale-105 transition-transform">
+                    GS
+                </span>
+                <span class="font-display font-bold text-white text-sm sm:text-base tracking-tight">
+                    gregslu
+                </span>
+            </a>
 
-        <!-- ================= DIGITAL BUSINESS CARD HEADER ================= -->
-        <header class="glass-card rounded-3xl p-6 sm:p-8 relative overflow-hidden shadow-2xl">
-            <!-- Decorative corner accent -->
-            <div class="absolute -top-12 -right-12 w-32 h-32 bg-sky-500/10 rounded-full blur-2xl pointer-events-none"></div>
+            <!-- Section Links (Desktop) -->
+            <nav class="hidden md:flex items-center gap-6 text-xs font-medium text-slate-400" aria-label="Primary navigation">
+                <a href="#work" data-i18n="nav_work" class="hover:text-white transition-colors">Shipped Apps</a>
+                <a href="#skills" data-i18n="nav_skills" class="hover:text-white transition-colors">Tech Stack</a>
+                <a href="#hackathons" data-i18n="nav_hackathons" class="hover:text-white transition-colors">Hackathons</a>
+                <a href="#contact" data-i18n="nav_contact" class="hover:text-white transition-colors">Contact</a>
+            </nav>
 
-            <div class="flex flex-col sm:flex-row items-center sm:items-start gap-6 text-center sm:text-left">
-                <!-- Avatar with pulsing status border -->
-                <div class="relative group">
-                    <div class="w-24 h-24 sm:w-28 sm:h-28 rounded-2xl overflow-hidden ring-2 ring-sky-500/30 p-1 bg-slate-900/80 shadow-lg group-hover:ring-sky-400 transition-all duration-300">
-                        <!-- Profile Image: Replace 'assets/avatar-placeholder.svg' with your photo e.g. 'assets/avatar.jpg' -->
-                        <img id="profile-avatar"
-                             src="assets/avatar-placeholder.svg" 
-                             alt="Greg Ślusarski" 
-                             class="w-full h-full object-cover rounded-xl transition-transform duration-300 group-hover:scale-105"
-                             loading="eager">
-                    </div>
-                    <!-- Live status badge -->
-                    <span class="absolute -bottom-1.5 -right-1.5 flex h-4 w-4">
-                        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                        <span class="relative inline-flex rounded-full h-4 w-4 bg-emerald-500 ring-2 ring-slate-900"></span>
-                    </span>
+            <!-- Right Controls: Lang + Hire CTA -->
+            <div class="flex items-center gap-2.5">
+                <div class="inline-flex items-center p-0.5 rounded-full bg-slate-900/90 border border-white/10 text-xs" role="group" aria-label="Language switcher">
+                    <button type="button"
+                            id="lang-btn-en"
+                            onclick="setLanguage('en')"
+                            class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-mono font-medium transition-all bg-sky-500/20 text-sky-300 border border-sky-500/30"
+                            title="English">
+                        <span>EN</span>
+                    </button>
+                    <button type="button"
+                            id="lang-btn-pl"
+                            onclick="setLanguage('pl')"
+                            class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-mono font-medium transition-all text-slate-400 hover:text-white border border-transparent"
+                            title="Polski">
+                        <span>PL</span>
+                    </button>
                 </div>
 
-                <!-- Identity info -->
-                <div class="flex-1 min-w-0">
-                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-xs font-medium mb-3">
-                        <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
-                        <span data-i18n="status_badge">Available for projects & apps</span>
+                <a href="#contact"
+                   data-i18n="nav_cta"
+                   class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-sky-400 hover:bg-sky-300 text-slate-950 font-semibold text-xs transition-all shadow-lg shadow-sky-500/15">
+                    Hire Me
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- ================= MAIN CONTENT ================= -->
+    <main class="relative z-10 w-full max-w-5xl mx-auto px-5 sm:px-8 pt-10 sm:pt-14 pb-20 flex-grow space-y-20">
+
+        <!-- ================= HERO SECTION ================= -->
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+            <!-- Left: Value Proposition & Primary CTAs -->
+            <div class="lg:col-span-8 glass-card rounded-3xl p-6 sm:p-9 relative overflow-hidden flex flex-col justify-between">
+                <div class="absolute -top-16 -right-16 w-48 h-48 bg-sky-500/10 rounded-full blur-3xl pointer-events-none"></div>
+
+                <div>
+                    <!-- Availability Pill -->
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/25 text-emerald-300 text-xs font-medium mb-6">
+                        <span class="relative flex h-2 w-2">
+                            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                            <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-400"></span>
+                        </span>
+                        <span data-i18n="status_badge">Open to Mobile / Flutter Roles &amp; Select Projects</span>
                     </div>
-                    <h1 class="text-2xl sm:text-3xl font-display font-bold text-white tracking-tight">
-                        <span data-i18n="display_name">Greg Ślusarski</span>
+
+                    <!-- Headline -->
+                    <h1 class="text-3xl sm:text-5xl font-display font-extrabold tracking-tight leading-[1.1] text-white">
+                        <span data-i18n="hero_greeting">Hi, I'm</span>
+                        <span class="text-gradient" data-i18n="display_name">Greg Ślusarski</span>.
                     </h1>
-                    <p class="text-sm font-mono text-sky-400 font-medium mt-0.5">
-                        @gregslu
-                    </p>
-                    <p data-i18n="bio" class="text-slate-300 text-sm mt-3 leading-relaxed">
-                        Mobile App Developer & Indie Maker. Crafting clean, focused iOS & Android apps with modern native and cross-platform stacks.
+                    <p class="text-lg sm:text-xl font-display font-semibold text-sky-300 mt-2" data-i18n="hero_role">
+                        Flutter &amp; Mobile App Developer (iOS &amp; Android)
                     </p>
 
-                    <!-- Tech Stack & Interactive Language Picker -->
-                    <div class="mt-3.5 flex flex-wrap items-center gap-2">
-                        <div class="flex items-center gap-1.5">
-                            <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-sky-500/10 text-sky-400 border border-sky-500/20 text-xs font-medium font-mono">
-                                <span class="w-1.5 h-1.5 rounded-full bg-sky-400"></span>Flutter
-                            </span>
-                            <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-sky-500/10 text-sky-400 border border-sky-500/20 text-xs font-medium font-mono">
-                                <span class="w-1.5 h-1.5 rounded-full bg-sky-400"></span>Dart
-                            </span>
-                        </div>
-                        <span class="text-slate-600 hidden sm:inline">&bull;</span>
-                        
-                        <!-- Interactive Language Switcher -->
-                        <div class="inline-flex items-center p-0.5 rounded-full bg-slate-900/90 border border-white/10 text-xs shadow-inner" role="group" aria-label="Language switcher">
-                            <button type="button" 
-                                    id="lang-btn-en" 
-                                    onclick="setLanguage('en')" 
-                                    class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-medium transition-all duration-200 bg-sky-500/20 text-sky-300 border border-sky-500/30"
-                                    title="English">
-                                <span>🇬🇧</span>
-                                <span class="font-mono text-[11px]">EN</span>
-                            </button>
-                            <button type="button" 
-                                    id="lang-btn-pl" 
-                                    onclick="setLanguage('pl')" 
-                                    class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-medium transition-all duration-200 text-slate-400 hover:text-slate-200 border border-transparent"
-                                    title="Polski">
-                                <span>🇵🇱</span>
-                                <span class="font-mono text-[11px]">PL</span>
-                            </button>
-                        </div>
-                    </div>
+                    <!-- Recruiter-focused summary -->
+                    <p data-i18n="bio" class="text-slate-300 text-sm sm:text-base mt-4 leading-relaxed max-w-2xl">
+                        I design, build, and ship production mobile apps end-to-end — from clean Flutter architecture and custom animations to App Store / Google Play releases, monetization, and Gemini AI integrations.
+                    </p>
                 </div>
-            </div>
 
-            <!-- Quick Action Links / Contact Pills -->
-            <div class="mt-6 pt-6 border-t border-white/5 grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-                <!-- GitHub -->
-                <a href="https://github.com/gregslu" 
-                   target="_blank" 
-                   rel="noopener noreferrer"
-                   id="link-github"
-                   class="flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl bg-white/[0.04] hover:bg-white/[0.08] border border-white/5 hover:border-white/15 text-slate-200 hover:text-white text-xs font-medium transition-all group">
-                    <svg class="w-4 h-4 fill-current group-hover:scale-110 transition-transform" viewBox="0 0 24 24">
-                        <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/>
-                    </svg>
-                    <span>GitHub</span>
-                </a>
-
-                <!-- Twitter / X -->
-                <a href="https://x.com/gregslu" 
-                   target="_blank" 
-                   rel="noopener noreferrer"
-                   id="link-twitter"
-                   class="flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl bg-white/[0.04] hover:bg-white/[0.08] border border-white/5 hover:border-white/15 text-slate-200 hover:text-white text-xs font-medium transition-all group">
-                    <svg class="w-3.5 h-3.5 fill-current group-hover:scale-110 transition-transform" viewBox="0 0 24 24">
-                        <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
-                    </svg>
-                    <span>Twitter / X</span>
-                </a>
-
-                <!-- Copy Email Button -->
-                <button type="button"
-                        id="btn-copy-email"
-                        onclick="copyEmailToClipboard()"
-                        title="Click to copy email address"
-                        class="flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl bg-white/[0.04] hover:bg-white/[0.08] border border-white/5 hover:border-white/15 text-slate-200 hover:text-white text-xs font-medium transition-all group">
-                    <svg class="w-4 h-4 text-sky-400 group-hover:scale-110 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
-                    </svg>
-                    <span id="copy-email-label">Email</span>
-                </button>
-
-                <!-- Share / QR Modal Button -->
-                <button type="button"
-                        id="btn-open-share"
-                        onclick="toggleQrModal(true)"
-                        title="Show digital business card QR code"
-                        class="flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl bg-sky-500/10 hover:bg-sky-500/20 border border-sky-500/20 hover:border-sky-500/30 text-sky-300 hover:text-sky-200 text-xs font-medium transition-all group">
-                    <svg class="w-4 h-4 text-sky-400 group-hover:scale-110 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v1m6 11h2m-6 0h-2v4m0-11v3m0 0h.01M12 12h4.01M16 20h4M4 12h4m12 0h.01M5 8h2a1 1 0 001-1V5a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1zm12 0h2a1 1 0 001-1V5a1 1 0 00-1-1h-2a1 1 0 00-1 1v2a1 1 0 001 1zM5 20h2a1 1 0 001-1v-2a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1z"/>
-                    </svg>
-                    <span data-i18n="btn_qr">Card QR</span>
-                </button>
-            </div>
-        </header>
-
-        <!-- ================= APPS & PROJECTS SECTION ================= -->
-        <section class="space-y-4">
-            <div class="flex items-center justify-between px-1">
-                <h2 class="text-xs font-mono font-semibold uppercase tracking-wider text-slate-400 flex items-center gap-2">
-                    <span class="w-2 h-2 rounded-sm bg-sky-400 inline-block"></span>
-                    <span data-i18n="creator_of">Creator of:</span>
-                </h2>
-                <span data-i18n="apps_count" class="text-xs text-slate-500 font-mono">3 Live Apps</span>
-            </div>
-
-            <!-- App 1: Habbbit -->
-            <a href="https://habbbit.app/" 
-               target="_blank" 
-               rel="noopener noreferrer"
-               id="card-habbbit"
-               class="glass-card rounded-2xl p-5 block group relative overflow-hidden">
-                <div class="flex items-start gap-4">
-                    <!-- App Icon -->
-                    <img src="assets/habbbit-icon.png" 
-                         alt="Habbbit App Icon" 
-                         class="w-14 h-14 rounded-2xl object-cover shadow-md shrink-0 border border-white/10 group-hover:scale-105 transition-all duration-300">
-
-                    <!-- Content -->
-                    <div class="flex-1 min-w-0">
-                        <div class="flex items-center justify-between gap-2">
-                            <h3 class="text-base font-display font-bold text-white group-hover:text-emerald-300 transition-colors flex items-center flex-wrap gap-1.5">
-                                <span>Habbbit</span>
-                                <span class="text-[11px] font-mono font-normal px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
-                                    iOS
-                                </span>
-                                <span class="text-[11px] font-mono font-normal px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
-                                    Android
-                                </span>
-                            </h3>
-                            <svg class="w-4 h-4 text-slate-500 group-hover:text-emerald-400 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
-                            </svg>
-                        </div>
-                        <p class="text-xs text-slate-400 font-mono mt-0.5">habbbit.app</p>
-                        <p data-i18n="habbbit_desc" class="text-sm text-slate-300 mt-2 leading-relaxed">
-                            Habit tracker & stopwatch with living pixel-art streaks and deep focus session analytics to keep daily momentum unbroken.
-                        </p>
-                        <div class="flex flex-wrap gap-1.5 mt-3">
-                            <span data-i18n="tag_habit_tracker" class="text-[11px] font-mono px-2 py-0.5 rounded-md bg-white/[0.04] text-slate-300 border border-white/5">Habit Tracker</span>
-                            <span data-i18n="tag_pixel_art" class="text-[11px] font-mono px-2 py-0.5 rounded-md bg-white/[0.04] text-slate-300 border border-white/5">Pixel-Art Streaks</span>
-                            <span data-i18n="tag_stopwatch" class="text-[11px] font-mono px-2 py-0.5 rounded-md bg-white/[0.04] text-slate-300 border border-white/5">Stopwatch</span>
-                        </div>
-                    </div>
-                </div>
-            </a>
-
-            <!-- App 2: PomoKing -->
-            <a href="https://pomoking.app/" 
-               target="_blank" 
-               rel="noopener noreferrer"
-               id="card-pomoking"
-               class="glass-card rounded-2xl p-5 block group relative overflow-hidden">
-                <div class="flex items-start gap-4">
-                    <!-- App Icon -->
-                    <img src="assets/pomoking-icon.png" 
-                         alt="PomoKing App Icon" 
-                         class="w-14 h-14 rounded-2xl object-cover shadow-md shrink-0 border border-white/10 group-hover:scale-105 transition-all duration-300">
-
-                    <!-- Content -->
-                    <div class="flex-1 min-w-0">
-                        <div class="flex items-center justify-between gap-2">
-                            <h3 class="text-base font-display font-bold text-white group-hover:text-amber-300 transition-colors flex items-center flex-wrap gap-1.5">
-                                <span>PomoKing</span>
-                                <span class="text-[11px] font-mono font-normal px-2 py-0.5 rounded-full bg-amber-500/10 text-amber-400 border border-amber-500/20">
-                                    iOS
-                                </span>
-                                <span class="text-[11px] font-mono font-normal px-2 py-0.5 rounded-full bg-amber-500/10 text-amber-400 border border-amber-500/20">
-                                    Android
-                                </span>
-                            </h3>
-                            <svg class="w-4 h-4 text-slate-500 group-hover:text-amber-400 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
-                            </svg>
-                        </div>
-                        <p class="text-xs text-slate-400 font-mono mt-0.5">pomoking.app</p>
-                        <p data-i18n="pomoking_desc" class="text-sm text-slate-300 mt-2 leading-relaxed">
-                            Distraction-free Pomodoro focus timer crafted for deep work. Master daily productivity, track time blocks, and eliminate burnout.
-                        </p>
-                        <div class="flex flex-wrap gap-1.5 mt-3">
-                            <span data-i18n="tag_pomodoro" class="text-[11px] font-mono px-2 py-0.5 rounded-md bg-white/[0.04] text-slate-300 border border-white/5">Pomodoro</span>
-                            <span data-i18n="tag_focus_timer" class="text-[11px] font-mono px-2 py-0.5 rounded-md bg-white/[0.04] text-slate-300 border border-white/5">Focus Timer</span>
-                            <span data-i18n="tag_productivity" class="text-[11px] font-mono px-2 py-0.5 rounded-md bg-white/[0.04] text-slate-300 border border-white/5">Productivity</span>
-                        </div>
-                    </div>
-                </div>
-            </a>
-
-            <!-- App 3: Swohz: AI TV Show Discoveries -->
-            <a href="https://play.google.com/store/apps/details?id=com.movie_recommendation" 
-               target="_blank" 
-               rel="noopener noreferrer"
-               id="card-swohz"
-               class="glass-card rounded-2xl p-5 block group relative overflow-hidden">
-                <div class="flex items-start gap-4">
-                    <!-- App Icon -->
-                    <img src="assets/swohz-icon.png" 
-                         alt="Swohz: AI TV Show Discoveries App Icon" 
-                         class="w-14 h-14 rounded-2xl object-cover shadow-md shrink-0 border border-white/10 group-hover:scale-105 transition-all duration-300">
-
-                    <!-- Content -->
-                    <div class="flex-1 min-w-0">
-                        <div class="flex items-center justify-between gap-2">
-                            <h3 class="text-base font-display font-bold text-white group-hover:text-indigo-300 transition-colors flex items-center flex-wrap gap-1.5">
-                                <span>Swohz: AI TV Show Discoveries</span>
-                                <span class="text-[11px] font-mono font-normal px-2 py-0.5 rounded-full bg-indigo-500/10 text-indigo-400 border border-indigo-500/20">
-                                    Google Play
-                                </span>
-                            </h3>
-                            <svg class="w-4 h-4 text-slate-500 group-hover:text-indigo-400 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
-                            </svg>
-                        </div>
-                        <p class="text-xs text-slate-400 font-mono mt-0.5">com.movie_recommendation</p>
-                        <p data-i18n="movie_desc" class="text-sm text-slate-300 mt-2 leading-relaxed">
-                            AI-driven movie and television show discovery assistant powered by Google Gemini AI and TVMaze scheduling.
-                        </p>
-                        <div class="flex flex-wrap gap-1.5 mt-3">
-                            <span class="text-[11px] font-mono px-2 py-0.5 rounded-md bg-white/[0.04] text-slate-300 border border-white/5">Google Gemini AI</span>
-                            <span class="text-[11px] font-mono px-2 py-0.5 rounded-md bg-white/[0.04] text-slate-300 border border-white/5">Android</span>
-                            <span data-i18n="tag_discovery" class="text-[11px] font-mono px-2 py-0.5 rounded-md bg-white/[0.04] text-slate-300 border border-white/5">Discovery</span>
-                        </div>
-                    </div>
-                </div>
-            </a>
-        </section>
-
-        <!-- ================= HACKATHONS & CHALLENGES ================= -->
-        <section class="space-y-3">
-            <div class="flex items-center justify-between px-1">
-                <h2 class="text-xs font-mono font-semibold uppercase tracking-wider text-slate-400 flex items-center gap-2">
-                    <span class="w-2 h-2 rounded-sm bg-purple-400 inline-block"></span>
-                    <span data-i18n="hackathons_title">Hackathons & Challenges</span>
-                </h2>
-                <span data-i18n="hackathons_count" class="text-xs text-slate-500 font-mono">Participant</span>
-            </div>
-
-            <!-- RevenueCat Shipaton 2026 -->
-            <div id="card-shipaton"
-                 class="glass-card rounded-2xl p-5 block group relative overflow-hidden transition-all duration-300">
-                <div class="flex items-start gap-4">
-                    <!-- Shipaton Rocket Icon / Badge -->
-                    <a href="https://revenuecat-shipaton-2026.devpost.com/"
-                       target="_blank"
-                       rel="noopener noreferrer"
-                       aria-label="RevenueCat Shipaton 2026 Devpost Challenge"
-                       class="w-14 h-14 rounded-2xl bg-gradient-to-br from-red-500/20 via-orange-500/10 to-amber-500/10 border border-red-500/30 flex items-center justify-center shrink-0 shadow-inner group-hover:scale-105 group-hover:border-red-400/50 transition-all duration-300">
-                        <svg class="w-7 h-7 text-red-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/>
-                            <path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/>
-                            <path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/>
-                            <path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/>
+                <!-- Primary Action Buttons -->
+                <div class="mt-8 pt-6 border-t border-white/[0.07] flex flex-wrap items-center gap-3">
+                    <a href="mailto:greg.slusarski@gmail.com"
+                       class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-sky-400 hover:bg-sky-300 text-slate-950 font-semibold text-sm transition-all shadow-lg shadow-sky-500/20">
+                        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
                         </svg>
+                        <span data-i18n="cta_email_me">Email Me</span>
                     </a>
 
-                    <!-- Content -->
-                    <div class="flex-1 min-w-0">
-                        <div class="flex items-center justify-between gap-2">
-                            <h3 class="text-base font-display font-bold text-white flex items-center flex-wrap gap-1.5">
-                                <a href="https://revenuecat-shipaton-2026.devpost.com/"
+                    <button type="button"
+                            onclick="copyEmailToClipboard()"
+                            class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/[0.05] hover:bg-white/[0.1] border border-white/10 text-slate-200 hover:text-white font-medium text-sm transition-all">
+                        <svg class="w-4 h-4 text-sky-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/>
+                        </svg>
+                        <span data-i18n="cta_copy_email">Copy Email</span>
+                    </button>
+
+                    <a href="https://github.com/gregslu"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/[0.05] hover:bg-white/[0.1] border border-white/10 text-slate-200 hover:text-white font-medium text-sm transition-all">
+                        <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
+                            <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/>
+                        </svg>
+                        <span>GitHub</span>
+                    </a>
+
+                    <a href="https://x.com/gregslu"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/[0.05] hover:bg-white/[0.1] border border-white/10 text-slate-200 hover:text-white font-medium text-sm transition-all">
+                        <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24">
+                            <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+                        </svg>
+                        <span>X / Twitter</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Right: Profile Snapshot / Recruiter Quick Facts -->
+            <aside class="lg:col-span-4 glass-card rounded-3xl p-6 sm:p-7 flex flex-col justify-between gap-6">
+                <div class="flex items-center gap-4">
+                    <div class="w-16 h-16 rounded-2xl overflow-hidden ring-2 ring-sky-500/30 p-0.5 bg-slate-900 shrink-0">
+                        <img src="assets/avatar-placeholder.svg"
+                             alt="Greg Ślusarski"
+                             class="w-full h-full object-cover rounded-xl"
+                             loading="eager">
+                    </div>
+                    <div class="min-w-0">
+                        <p class="font-mono text-xs text-sky-400">@gregslu</p>
+                        <p class="font-display font-bold text-white text-base truncate" data-i18n="card_title">Builder Snapshot</p>
+                        <p class="text-xs text-slate-400" data-i18n="card_subtitle">Product-minded Engineer</p>
+                    </div>
+                </div>
+
+                <!-- Key Proof Points Grid -->
+                <div class="grid grid-cols-2 gap-3">
+                    <div class="col-span-2 rounded-2xl bg-gradient-to-r from-sky-500/10 via-indigo-500/10 to-transparent border border-sky-500/20 p-3.5 flex items-center justify-between">
+                        <div>
+                            <p class="font-display font-extrabold text-xl text-white" data-i18n="stat_exp_val">5+ Years</p>
+                            <p class="text-xs text-slate-300 mt-0.5" data-i18n="stat_exp">Experience as Indie Dev</p>
+                        </div>
+                        <span class="text-[11px] font-mono px-2.5 py-1 rounded-full bg-sky-500/15 text-sky-300 border border-sky-500/25">Full Stack &middot; End-to-End</span>
+                    </div>
+                    <div class="rounded-2xl bg-white/[0.03] border border-white/[0.06] p-3.5">
+                        <p class="font-display font-extrabold text-2xl text-white">3</p>
+                        <p class="text-xs text-slate-400 mt-0.5" data-i18n="stat_apps">Shipped Store Apps</p>
+                    </div>
+                    <div class="rounded-2xl bg-white/[0.03] border border-white/[0.06] p-3.5">
+                        <p class="font-display font-extrabold text-2xl text-sky-400">iOS + Android</p>
+                        <p class="text-xs text-slate-400 mt-0.5" data-i18n="stat_platforms">Cross-Platform</p>
+                    </div>
+                    <div class="rounded-2xl bg-white/[0.03] border border-white/[0.06] p-3.5">
+                        <p class="font-display font-extrabold text-2xl text-emerald-400">2</p>
+                        <p class="text-xs text-slate-400 mt-0.5" data-i18n="stat_hackathons">Global Hackathons</p>
+                    </div>
+                    <div class="rounded-2xl bg-white/[0.03] border border-white/[0.06] p-3.5">
+                        <p class="font-display font-extrabold text-2xl text-indigo-400">EN / PL</p>
+                        <p class="text-xs text-slate-400 mt-0.5" data-i18n="stat_langs">Bilingual Remote</p>
+                    </div>
+                </div>
+
+                <!-- Quick vCard / QR trigger -->
+                <button type="button"
+                        onclick="toggleQrModal(true)"
+                        class="w-full py-2.5 px-4 rounded-xl bg-white/[0.04] hover:bg-white/[0.09] border border-white/10 text-xs font-mono text-slate-300 hover:text-white transition-all flex items-center justify-center gap-2">
+                    <svg class="w-4 h-4 text-sky-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v1m6 11h2m-6 0h-2v4m0-11v3m0 0h.01M12 12h4.01M16 20h4M4 12h4m12 0h.01M5 8h2a1 1 0 001-1V5a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1zm12 0h2a1 1 0 001-1V5a1 1 0 00-1-1h-2a1 1 0 00-1 1v2a1 1 0 001 1zM5 20h2a1 1 0 001-1v-2a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1z"/>
+                    </svg>
+                    <span data-i18n="btn_qr">Share Card / QR</span>
+                </button>
+            </aside>
+        </section>
+
+        <!-- ================= SHIPPED APPS (FEATURED WORK) ================= -->
+        <section id="work" class="space-y-6 scroll-mt-24 reveal">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+                <div>
+                    <p class="text-xs font-mono uppercase tracking-widest text-sky-400 mb-1" data-i18n="work_eyebrow">Production Releases</p>
+                    <h2 class="text-2xl sm:text-3xl font-display font-bold text-white tracking-tight" data-i18n="work_title">Shipped Apps &amp; Case Studies</h2>
+                </div>
+                <p class="text-xs text-slate-400 font-mono" data-i18n="work_subtitle">Live on App Store &amp; Google Play</p>
+            </div>
+
+            <div class="grid grid-cols-1 gap-5">
+
+                <!-- App 1: Habbbit -->
+                <article class="glass-card glass-card-hover rounded-3xl p-6 sm:p-7 relative overflow-hidden group">
+                    <div class="absolute -right-12 -top-12 w-44 h-44 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none group-hover:bg-emerald-500/15 transition-colors"></div>
+
+                    <div class="flex flex-col md:flex-row md:items-start gap-6">
+                        <img src="assets/habbbit-icon.png"
+                             alt="Habbbit App Icon"
+                             class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl object-cover shadow-lg border border-white/10 shrink-0 group-hover:scale-105 transition-transform duration-300">
+
+                        <div class="flex-1 min-w-0">
+                            <div class="flex flex-wrap items-center justify-between gap-3">
+                                <div class="flex items-center flex-wrap gap-2">
+                                    <h3 class="text-xl font-display font-bold text-white">Habbbit</h3>
+                                    <span class="text-[11px] font-mono px-2.5 py-0.5 rounded-full bg-emerald-500/10 text-emerald-300 border border-emerald-500/25">iOS</span>
+                                    <span class="text-[11px] font-mono px-2.5 py-0.5 rounded-full bg-emerald-500/10 text-emerald-300 border border-emerald-500/25">Android</span>
+                                </div>
+                                <div class="flex items-center gap-2">
+                                    <a href="https://devpost.com/software/habit-tracker-habbbit"
+                                       target="_blank"
+                                       rel="noopener noreferrer"
+                                       class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/[0.04] hover:bg-white/[0.1] border border-white/10 text-xs font-medium text-slate-300 hover:text-white transition-all">
+                                        <span>Devpost</span>
+                                        <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+                                    </a>
+                                    <a href="https://habbbit.app/"
+                                       target="_blank"
+                                       rel="noopener noreferrer"
+                                       class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/30 text-xs font-semibold text-emerald-300 hover:text-emerald-200 transition-all">
+                                        <span>habbbit.app</span>
+                                        <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+                                    </a>
+                                </div>
+                            </div>
+
+                            <p data-i18n="habbbit_desc" class="text-slate-300 text-sm sm:text-base mt-3 leading-relaxed">
+                                Habit tracker &amp; stopwatch with living pixel-art streaks and deep focus session analytics to keep daily momentum unbroken.
+                            </p>
+
+                            <ul class="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-slate-400">
+                                <li class="flex items-start gap-2">
+                                    <span class="text-emerald-400 mt-0.5">&#9656;</span>
+                                    <span data-i18n="habbbit_pt1">Built custom pixel-art streak visuals &amp; tactile focus stopwatch</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <span class="text-emerald-400 mt-0.5">&#9656;</span>
+                                    <span data-i18n="habbbit_pt2">Integrated RevenueCat subscriptions &amp; shipped for Shipaton 2026</span>
+                                </li>
+                            </ul>
+
+                            <div class="flex flex-wrap gap-1.5 mt-4 pt-4 border-t border-white/[0.06]">
+                                <span class="text-[11px] font-mono px-2.5 py-0.5 rounded-md bg-white/[0.04] text-slate-300 border border-white/[0.06]">Flutter</span>
+                                <span class="text-[11px] font-mono px-2.5 py-0.5 rounded-md bg-white/[0.04] text-slate-300 border border-white/[0.06]">RevenueCat</span>
+                                <span data-i18n="tag_habit_tracker" class="text-[11px] font-mono px-2.5 py-0.5 rounded-md bg-white/[0.04] text-slate-300 border border-white/[0.06]">Habit Tracker</span>
+                                <span data-i18n="tag_pixel_art" class="text-[11px] font-mono px-2.5 py-0.5 rounded-md bg-white/[0.04] text-slate-300 border border-white/[0.06]">Pixel-Art Streaks</span>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- App 2: PomoKing -->
+                <article class="glass-card glass-card-hover rounded-3xl p-6 sm:p-7 relative overflow-hidden group">
+                    <div class="absolute -right-12 -top-12 w-44 h-44 bg-amber-500/10 rounded-full blur-3xl pointer-events-none group-hover:bg-amber-500/15 transition-colors"></div>
+
+                    <div class="flex flex-col md:flex-row md:items-start gap-6">
+                        <img src="assets/pomoking-icon.png"
+                             alt="PomoKing App Icon"
+                             class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl object-cover shadow-lg border border-white/10 shrink-0 group-hover:scale-105 transition-transform duration-300">
+
+                        <div class="flex-1 min-w-0">
+                            <div class="flex flex-wrap items-center justify-between gap-3">
+                                <div class="flex items-center flex-wrap gap-2">
+                                    <h3 class="text-xl font-display font-bold text-white">PomoKing</h3>
+                                    <span class="text-[11px] font-mono px-2.5 py-0.5 rounded-full bg-amber-500/10 text-amber-300 border border-amber-500/25">iOS</span>
+                                    <span class="text-[11px] font-mono px-2.5 py-0.5 rounded-full bg-amber-500/10 text-amber-300 border border-amber-500/25">Android</span>
+                                </div>
+                                <a href="https://pomoking.app/"
                                    target="_blank"
                                    rel="noopener noreferrer"
-                                   id="link-shipaton-title"
-                                   class="hover:text-red-300 transition-colors inline-flex items-center gap-1">
-                                    <span>RevenueCat Shipaton 2026</span>
+                                   class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/30 text-xs font-semibold text-amber-300 hover:text-amber-200 transition-all">
+                                    <span>pomoking.app</span>
+                                    <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
                                 </a>
-                                <span data-i18n="shipaton_badge" class="text-[11px] font-mono font-normal px-2 py-0.5 rounded-full bg-red-500/10 text-red-400 border border-red-500/20">
-                                    Participant
-                                </span>
-                            </h3>
-                            <a href="https://revenuecat-shipaton-2026.devpost.com/"
-                               target="_blank"
-                               rel="noopener noreferrer"
-                               aria-label="Open RevenueCat Shipaton 2026 in new tab"
-                               class="text-slate-500 hover:text-red-400 hover:translate-x-0.5 hover:-translate-y-0.5 transition-all">
-                                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
-                                </svg>
-                            </a>
+                            </div>
+
+                            <p data-i18n="pomoking_desc" class="text-slate-300 text-sm sm:text-base mt-3 leading-relaxed">
+                                Distraction-free Pomodoro focus timer crafted for deep work. Master daily productivity, track time blocks, and eliminate burnout.
+                            </p>
+
+                            <ul class="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-slate-400">
+                                <li class="flex items-start gap-2">
+                                    <span class="text-amber-400 mt-0.5">&#9656;</span>
+                                    <span data-i18n="pomoking_pt1">Reliable timer &amp; audio synchronization for uninterrupted focus blocks</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <span class="text-amber-400 mt-0.5">&#9656;</span>
+                                    <span data-i18n="pomoking_pt2">Clean, low-friction UX designed for daily deep-work routines</span>
+                                </li>
+                            </ul>
+
+                            <div class="flex flex-wrap gap-1.5 mt-4 pt-4 border-t border-white/[0.06]">
+                                <span class="text-[11px] font-mono px-2.5 py-0.5 rounded-md bg-white/[0.04] text-slate-300 border border-white/[0.06]">Flutter</span>
+                                <span data-i18n="tag_pomodoro" class="text-[11px] font-mono px-2.5 py-0.5 rounded-md bg-white/[0.04] text-slate-300 border border-white/[0.06]">Pomodoro</span>
+                                <span data-i18n="tag_focus_timer" class="text-[11px] font-mono px-2.5 py-0.5 rounded-md bg-white/[0.04] text-slate-300 border border-white/[0.06]">Focus Timer</span>
+                                <span data-i18n="tag_productivity" class="text-[11px] font-mono px-2.5 py-0.5 rounded-md bg-white/[0.04] text-slate-300 border border-white/[0.06]">Productivity</span>
+                            </div>
                         </div>
+                    </div>
+                </article>
+
+                <!-- App 3: Swohz -->
+                <article class="glass-card glass-card-hover rounded-3xl p-6 sm:p-7 relative overflow-hidden group">
+                    <div class="absolute -right-12 -top-12 w-44 h-44 bg-indigo-500/10 rounded-full blur-3xl pointer-events-none group-hover:bg-indigo-500/15 transition-colors"></div>
+
+                    <div class="flex flex-col md:flex-row md:items-start gap-6">
+                        <img src="assets/swohz-icon.png"
+                             alt="Swohz: AI TV Show Discoveries App Icon"
+                             class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl object-cover shadow-lg border border-white/10 shrink-0 group-hover:scale-105 transition-transform duration-300">
+
+                        <div class="flex-1 min-w-0">
+                            <div class="flex flex-wrap items-center justify-between gap-3">
+                                <div class="flex items-center flex-wrap gap-2">
+                                    <h3 class="text-xl font-display font-bold text-white">Swohz: AI TV Show Discoveries</h3>
+                                    <span class="text-[11px] font-mono px-2.5 py-0.5 rounded-full bg-indigo-500/10 text-indigo-300 border border-indigo-500/25">Google Play</span>
+                                </div>
+                                <a href="https://play.google.com/store/apps/details?id=com.movie_recommendation"
+                                   target="_blank"
+                                   rel="noopener noreferrer"
+                                   class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-indigo-500/15 hover:bg-indigo-500/25 border border-indigo-500/30 text-xs font-semibold text-indigo-300 hover:text-indigo-200 transition-all">
+                                    <span data-i18n="btn_google_play">Google Play</span>
+                                    <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+                                </a>
+                            </div>
+
+                            <p data-i18n="movie_desc" class="text-slate-300 text-sm sm:text-base mt-3 leading-relaxed">
+                                AI-driven movie and television show discovery assistant powered by Google Gemini AI and TVMaze scheduling.
+                            </p>
+
+                            <ul class="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-slate-400">
+                                <li class="flex items-start gap-2">
+                                    <span class="text-indigo-400 mt-0.5">&#9656;</span>
+                                    <span data-i18n="swohz_pt1">Personalized recommendations via Google Gemini AI prompts</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <span class="text-indigo-400 mt-0.5">&#9656;</span>
+                                    <span data-i18n="swohz_pt2">Live episode schedules &amp; metadata synced with TVMaze API</span>
+                                </li>
+                            </ul>
+
+                            <div class="flex flex-wrap gap-1.5 mt-4 pt-4 border-t border-white/[0.06]">
+                                <span class="text-[11px] font-mono px-2.5 py-0.5 rounded-md bg-white/[0.04] text-slate-300 border border-white/[0.06]">Google Gemini AI</span>
+                                <span class="text-[11px] font-mono px-2.5 py-0.5 rounded-md bg-white/[0.04] text-slate-300 border border-white/[0.06]">TVMaze API</span>
+                                <span class="text-[11px] font-mono px-2.5 py-0.5 rounded-md bg-white/[0.04] text-slate-300 border border-white/[0.06]">Android</span>
+                                <span data-i18n="tag_discovery" class="text-[11px] font-mono px-2.5 py-0.5 rounded-md bg-white/[0.04] text-slate-300 border border-white/[0.06]">Discovery</span>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- ================= TECH STACK & CAPABILITIES ================= -->
+        <section id="skills" class="space-y-6 scroll-mt-24 reveal">
+            <div>
+                <p class="text-xs font-mono uppercase tracking-widest text-sky-400 mb-1" data-i18n="skills_eyebrow">Core Competencies</p>
+                <h2 class="text-2xl sm:text-3xl font-display font-bold text-white tracking-tight" data-i18n="skills_title">Tech Stack &amp; Engineering Focus</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                <!-- Column 1: Mobile -->
+                <div class="glass-card rounded-2xl p-6 space-y-4">
+                    <div class="w-10 h-10 rounded-xl bg-sky-500/10 border border-sky-500/20 flex items-center justify-center text-sky-400">
+                        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"/>
+                        </svg>
+                    </div>
+                    <h3 class="font-display font-bold text-white text-base" data-i18n="skill_mobile_title">Mobile Engineering</h3>
+                    <p class="text-xs text-slate-400 leading-relaxed" data-i18n="skill_mobile_desc">
+                        Building responsive, 60fps cross-platform apps with maintainable state management and native polish.
+                    </p>
+                    <div class="flex flex-wrap gap-1.5 pt-1">
+                        <span class="text-[11px] font-mono px-2.5 py-1 rounded-md bg-sky-500/10 text-sky-300 border border-sky-500/20">Flutter</span>
+                        <span class="text-[11px] font-mono px-2.5 py-1 rounded-md bg-sky-500/10 text-sky-300 border border-sky-500/20">Dart</span>
+                        <span class="text-[11px] font-mono px-2.5 py-1 rounded-md bg-white/[0.04] text-slate-300 border border-white/[0.06]">iOS</span>
+                        <span class="text-[11px] font-mono px-2.5 py-1 rounded-md bg-white/[0.04] text-slate-300 border border-white/[0.06]">Android</span>
+                        <span class="text-[11px] font-mono px-2.5 py-1 rounded-md bg-white/[0.04] text-slate-300 border border-white/[0.06]">Material 3</span>
+                    </div>
+                </div>
+
+                <!-- Column 2: AI & Integrations -->
+                <div class="glass-card rounded-2xl p-6 space-y-4">
+                    <div class="w-10 h-10 rounded-xl bg-indigo-500/10 border border-indigo-500/20 flex items-center justify-center text-indigo-400">
+                        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                        </svg>
+                    </div>
+                    <h3 class="font-display font-bold text-white text-base" data-i18n="skill_ai_title">AI, APIs &amp; Monetization</h3>
+                    <p class="text-xs text-slate-400 leading-relaxed" data-i18n="skill_ai_desc">
+                        Connecting mobile clients to LLM workflows, third-party REST APIs, and in-app subscription infrastructure.
+                    </p>
+                    <div class="flex flex-wrap gap-1.5 pt-1">
+                        <span class="text-[11px] font-mono px-2.5 py-1 rounded-md bg-indigo-500/10 text-indigo-300 border border-indigo-500/20">Google Gemini AI</span>
+                        <span class="text-[11px] font-mono px-2.5 py-1 rounded-md bg-indigo-500/10 text-indigo-300 border border-indigo-500/20">RevenueCat</span>
+                        <span class="text-[11px] font-mono px-2.5 py-1 rounded-md bg-white/[0.04] text-slate-300 border border-white/[0.06]">REST APIs</span>
+                        <span class="text-[11px] font-mono px-2.5 py-1 rounded-md bg-white/[0.04] text-slate-300 border border-white/[0.06]">JSON</span>
+                    </div>
+                </div>
+
+                <!-- Column 3: Product & Shipping -->
+                <div class="glass-card rounded-2xl p-6 space-y-4">
+                    <div class="w-10 h-10 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400">
+                        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+                        </svg>
+                    </div>
+                    <h3 class="font-display font-bold text-white text-base" data-i18n="skill_ship_title">Product &amp; Delivery</h3>
+                    <p class="text-xs text-slate-400 leading-relaxed" data-i18n="skill_ship_desc">
+                        Full ownership from concept and UI polish to store review, release pipelines, and product landing pages.
+                    </p>
+                    <div class="flex flex-wrap gap-1.5 pt-1">
+                        <span class="text-[11px] font-mono px-2.5 py-1 rounded-md bg-emerald-500/10 text-emerald-300 border border-emerald-500/20">App Store</span>
+                        <span class="text-[11px] font-mono px-2.5 py-1 rounded-md bg-emerald-500/10 text-emerald-300 border border-emerald-500/20">Google Play</span>
+                        <span class="text-[11px] font-mono px-2.5 py-1 rounded-md bg-white/[0.04] text-slate-300 border border-white/[0.06]">Git</span>
+                        <span class="text-[11px] font-mono px-2.5 py-1 rounded-md bg-white/[0.04] text-slate-300 border border-white/[0.06]">Tailwind CSS</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= HACKATHONS & COMPETITIONS ================= -->
+        <section id="hackathons" class="space-y-6 scroll-mt-24 reveal">
+            <div>
+                <p class="text-xs font-mono uppercase tracking-widest text-purple-400 mb-1" data-i18n="hackathons_eyebrow">Rapid Prototyping</p>
+                <h2 class="text-2xl sm:text-3xl font-display font-bold text-white tracking-tight" data-i18n="hackathons_title">Hackathons &amp; Challenges</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                <!-- RevenueCat Shipaton 2026 -->
+                <div class="glass-card glass-card-hover rounded-3xl p-6 flex flex-col justify-between gap-4">
+                    <div class="flex items-start gap-4">
                         <a href="https://revenuecat-shipaton-2026.devpost.com/"
                            target="_blank"
                            rel="noopener noreferrer"
-                           class="text-xs text-slate-400 font-mono mt-0.5 inline-block hover:text-red-300 transition-colors">
-                            revenuecat-shipaton-2026.devpost.com
+                           aria-label="RevenueCat Shipaton 2026 Devpost Challenge"
+                           class="w-12 h-12 rounded-2xl bg-gradient-to-br from-red-500/20 to-amber-500/10 border border-red-500/30 flex items-center justify-center shrink-0">
+                            <svg class="w-6 h-6 text-red-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/>
+                                <path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/>
+                                <path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/>
+                                <path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/>
+                            </svg>
                         </a>
-                        <p data-i18n="shipaton_desc" class="text-sm text-slate-300 mt-2 leading-relaxed">
-                            Participated in <a href="https://revenuecat-shipaton-2026.devpost.com/" target="_blank" rel="noopener noreferrer" class="text-red-300 hover:underline font-medium">RevenueCat Shipaton 2026</a> with <a href="https://devpost.com/software/habit-tracker-habbbit" target="_blank" rel="noopener noreferrer" class="text-white hover:text-red-300 hover:underline font-medium">Habit Tracker - Habbbit</a>, launching and monetizing a focus and living pixel-art streak tracker for mobile.
-                        </p>
-
-                        <!-- Tags & Submission Button -->
-                        <div class="mt-3.5 flex flex-wrap items-center justify-between gap-2.5 pt-2 border-t border-white/5">
-                            <div class="flex flex-wrap gap-1.5">
-                                <span class="text-[11px] font-mono px-2 py-0.5 rounded-md bg-white/[0.04] text-slate-300 border border-white/5">RevenueCat</span>
-                                <span class="text-[11px] font-mono px-2 py-0.5 rounded-md bg-white/[0.04] text-slate-300 border border-white/5">Shipaton 2026</span>
-                                <span class="text-[11px] font-mono px-2 py-0.5 rounded-md bg-white/[0.04] text-slate-300 border border-white/5">Devpost</span>
+                        <div class="min-w-0">
+                            <div class="flex items-center flex-wrap gap-2">
+                                <h3 class="font-display font-bold text-white text-base">RevenueCat Shipaton 2026</h3>
+                                <span data-i18n="shipaton_badge" class="text-[11px] font-mono px-2 py-0.5 rounded-full bg-red-500/10 text-red-300 border border-red-500/20">Participant</span>
                             </div>
-                            <a href="https://devpost.com/software/habit-tracker-habbbit"
-                               target="_blank"
-                               rel="noopener noreferrer"
-                               id="btn-shipaton-habbbit"
-                               class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-red-500/10 hover:bg-red-500/20 border border-red-500/25 hover:border-red-500/40 text-red-300 hover:text-red-200 text-xs font-medium transition-all group/btn shadow-sm">
-                                <img src="assets/habbbit-icon.png" alt="Habbbit App Icon" class="w-4 h-4 rounded-md object-cover border border-white/10 shrink-0">
-                                <span data-i18n="shipaton_project_btn">View Habbbit on Devpost</span>
-                                <svg class="w-3.5 h-3.5 text-red-400 group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5 transition-transform shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
-                                </svg>
-                            </a>
+                            <p data-i18n="shipaton_desc" class="text-xs sm:text-sm text-slate-300 mt-2 leading-relaxed">
+                                Shipped and monetized <a href="https://devpost.com/software/habit-tracker-habbbit" target="_blank" rel="noopener noreferrer" class="text-white hover:text-red-300 underline decoration-white/30">Habit Tracker - Habbbit</a> with RevenueCat subscriptions under competition deadlines.
+                            </p>
                         </div>
                     </div>
-                </div>
-            </div>
-
-            <!-- Build with Gemini XPRIZE -->
-            <a href="https://xprize.devpost.com/" 
-               target="_blank" 
-               rel="noopener noreferrer"
-               id="card-xprize"
-               class="glass-card rounded-2xl p-5 block group relative overflow-hidden">
-                <div class="flex items-start gap-4">
-                    <!-- XPRIZE Icon / Badge -->
-                    <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-purple-500/20 via-pink-500/10 to-indigo-500/10 border border-purple-500/30 flex items-center justify-center shrink-0 shadow-inner group-hover:scale-105 group-hover:border-purple-400/50 transition-all duration-300">
-                        <svg class="w-7 h-7 text-purple-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" />
-                        </svg>
+                    <div class="flex items-center justify-between pt-3 border-t border-white/[0.06]">
+                        <div class="flex gap-1.5">
+                            <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-white/[0.04] text-slate-400">RevenueCat</span>
+                            <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-white/[0.04] text-slate-400">Devpost</span>
+                        </div>
+                        <a href="https://devpost.com/software/habit-tracker-habbbit"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           data-i18n="shipaton_project_btn"
+                           class="text-xs font-medium text-red-300 hover:text-red-200 inline-flex items-center gap-1">
+                            View Submission &rarr;
+                        </a>
                     </div>
+                </div>
 
-                    <!-- Content -->
-                    <div class="flex-1 min-w-0">
-                        <div class="flex items-center justify-between gap-2">
-                            <h3 class="text-base font-display font-bold text-white group-hover:text-purple-300 transition-colors flex items-center flex-wrap gap-1.5">
-                                <span>Build with Gemini XPRIZE</span>
-                                <span data-i18n="xprize_badge" class="text-[11px] font-mono font-normal px-2 py-0.5 rounded-full bg-purple-500/10 text-purple-400 border border-purple-500/20">
-                                    Participant
-                                </span>
-                            </h3>
-                            <svg class="w-4 h-4 text-slate-500 group-hover:text-purple-400 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                <!-- Build with Gemini XPRIZE -->
+                <div class="glass-card glass-card-hover rounded-3xl p-6 flex flex-col justify-between gap-4">
+                    <div class="flex items-start gap-4">
+                        <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-purple-500/20 to-indigo-500/10 border border-purple-500/30 flex items-center justify-center shrink-0">
+                            <svg class="w-6 h-6 text-purple-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/>
                             </svg>
                         </div>
-                        <p class="text-xs text-slate-400 font-mono mt-0.5">xprize.devpost.com</p>
-                        <p data-i18n="xprize_desc" class="text-sm text-slate-300 mt-2 leading-relaxed">
-                            Participated in the global <span class="text-purple-300 font-medium">Build with Gemini XPRIZE</span> competition on Devpost, developing AI-driven solutions powered by Google Gemini.
+                        <div class="min-w-0">
+                            <div class="flex items-center flex-wrap gap-2">
+                                <h3 class="font-display font-bold text-white text-base">Build with Gemini XPRIZE</h3>
+                                <span data-i18n="xprize_badge" class="text-[11px] font-mono px-2 py-0.5 rounded-full bg-purple-500/10 text-purple-300 border border-purple-500/20">Participant</span>
+                            </div>
+                            <p data-i18n="xprize_desc" class="text-xs sm:text-sm text-slate-300 mt-2 leading-relaxed">
+                                Built AI-driven solutions powered by Google Gemini in the global Build with Gemini XPRIZE competition on Devpost.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="flex items-center justify-between pt-3 border-t border-white/[0.06]">
+                        <div class="flex gap-1.5">
+                            <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-white/[0.04] text-slate-400">Google Gemini</span>
+                            <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-white/[0.04] text-slate-400">XPRIZE</span>
+                        </div>
+                        <a href="https://xprize.devpost.com/"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           data-i18n="xprize_link"
+                           class="text-xs font-medium text-purple-300 hover:text-purple-200 inline-flex items-center gap-1">
+                            View Challenge &rarr;
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= CONTACT & DIGITAL BUSINESS CARD ================= -->
+        <section id="contact" class="scroll-mt-24 reveal">
+            <div class="glass-card rounded-3xl p-7 sm:p-10 relative overflow-hidden">
+                <div class="absolute -bottom-20 -right-20 w-64 h-64 bg-sky-500/10 rounded-full blur-3xl pointer-events-none"></div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    <div class="lg:col-span-7 space-y-3">
+                        <p class="text-xs font-mono uppercase tracking-widest text-emerald-400" data-i18n="contact_eyebrow">Let's Connect</p>
+                        <h2 class="text-2xl sm:text-3xl font-display font-bold text-white tracking-tight" data-i18n="contact_title">
+                            Looking for a Flutter / Mobile Developer?
+                        </h2>
+                        <p class="text-sm text-slate-300 leading-relaxed" data-i18n="contact_desc">
+                            I'm open to full-time mobile engineering roles, product teams, and select freelance builds. Reach out directly by email or grab my contact card below.
                         </p>
-                        <div class="flex flex-wrap gap-1.5 mt-3">
-                            <span class="text-[11px] font-mono px-2 py-0.5 rounded-md bg-white/[0.04] text-slate-300 border border-white/5">XPRIZE</span>
-                            <span class="text-[11px] font-mono px-2 py-0.5 rounded-md bg-white/[0.04] text-slate-300 border border-white/5">Devpost</span>
-                            <span class="text-[11px] font-mono px-2 py-0.5 rounded-md bg-white/[0.04] text-slate-300 border border-white/5">Google Gemini AI</span>
+                        <div class="pt-2 flex flex-wrap items-center gap-3">
+                            <a href="mailto:greg.slusarski@gmail.com"
+                               class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-sky-400 hover:bg-sky-300 text-slate-950 font-semibold text-sm transition-all">
+                                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                                </svg>
+                                <span>greg.slusarski@gmail.com</span>
+                            </a>
+                            <button type="button"
+                                    onclick="copyEmailToClipboard()"
+                                    data-i18n="cta_copy_email"
+                                    class="px-4 py-2.5 rounded-xl bg-white/[0.05] hover:bg-white/[0.1] border border-white/10 text-xs font-medium text-slate-200 hover:text-white transition-all">
+                                Copy Email
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Digital Business Card Utility -->
+                    <div class="lg:col-span-5 rounded-2xl bg-slate-950/60 border border-white/[0.08] p-5 space-y-4">
+                        <div>
+                            <h3 data-i18n="vcard_title" class="text-sm font-display font-semibold text-white">Save Digital Contact</h3>
+                            <p data-i18n="vcard_desc" class="text-xs text-slate-400 mt-0.5">Download vCard (.vcf) directly to your phone or scan QR.</p>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <button type="button"
+                                    onclick="downloadVCard()"
+                                    class="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 text-white text-xs font-medium transition-all">
+                                <svg class="w-4 h-4 text-sky-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
+                                </svg>
+                                <span data-i18n="vcard_btn">Save Contact (.vcf)</span>
+                            </button>
+                            <button type="button"
+                                    onclick="toggleQrModal(true)"
+                                    class="inline-flex items-center justify-center px-3.5 py-2.5 rounded-xl bg-sky-500/10 hover:bg-sky-500/20 border border-sky-500/25 text-sky-300 text-xs font-medium transition-all"
+                                    title="Show QR Code">
+                                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v1m6 11h2m-6 0h-2v4m0-11v3m0 0h.01M12 12h4.01M16 20h4M4 12h4m12 0h.01M5 8h2a1 1 0 001-1V5a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1zm12 0h2a1 1 0 001-1V5a1 1 0 00-1-1h-2a1 1 0 00-1 1v2a1 1 0 001 1zM5 20h2a1 1 0 001-1v-2a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1z"/>
+                                </svg>
+                            </button>
                         </div>
                     </div>
                 </div>
-            </a>
-        </section>
-
-        <!-- ================= DIGITAL BUSINESS CARD UTILITY ================= -->
-        <section class="glass-card rounded-2xl p-5 flex flex-col sm:flex-row items-center justify-between gap-4">
-            <div>
-                <h3 data-i18n="vcard_title" class="text-sm font-display font-semibold text-white">Save Digital Contact</h3>
-                <p data-i18n="vcard_desc" class="text-xs text-slate-400 mt-0.5">Download vCard (.vcf) directly to your phone contacts.</p>
-            </div>
-            <div class="flex items-center gap-2 w-full sm:w-auto">
-                <button type="button" 
-                        onclick="downloadVCard()"
-                        class="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 text-white text-xs font-medium transition-all">
-                    <svg class="w-4 h-4 text-sky-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
-                    </svg>
-                    <span data-i18n="vcard_btn">Save Contact (.vcf)</span>
-                </button>
-                <button type="button" 
-                        onclick="toggleQrModal(true)"
-                        class="inline-flex items-center justify-center px-3 py-2 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 text-slate-300 hover:text-white text-xs font-medium transition-all"
-                        title="Show QR Code">
-                    <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v1m6 11h2m-6 0h-2v4m0-11v3m0 0h.01M12 12h4.01M16 20h4M4 12h4m12 0h.01M5 8h2a1 1 0 001-1V5a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1zm12 0h2a1 1 0 001-1V5a1 1 0 00-1-1h-2a1 1 0 00-1 1v2a1 1 0 001 1zM5 20h2a1 1 0 001-1v-2a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1z"/>
-                    </svg>
-                </button>
             </div>
         </section>
 
     </main>
 
     <!-- ================= FOOTER ================= -->
-    <footer class="relative z-10 border-t border-white/5 py-8 text-center text-xs text-slate-500">
-        <div class="max-w-xl mx-auto px-5 text-center">
+    <footer class="relative z-10 border-t border-white/[0.06] py-8 text-xs text-slate-500">
+        <div class="max-w-5xl mx-auto px-5 sm:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
             <p data-i18n="footer_copy">&copy; 2026 Greg Ślusarski. All rights reserved.</p>
+            <div class="flex items-center gap-5 font-mono">
+                <a href="https://github.com/gregslu" target="_blank" rel="noopener noreferrer" class="hover:text-slate-300 transition-colors">GitHub</a>
+                <a href="https://x.com/gregslu" target="_blank" rel="noopener noreferrer" class="hover:text-slate-300 transition-colors">X / Twitter</a>
+                <a href="mailto:greg.slusarski@gmail.com" class="hover:text-slate-300 transition-colors">Email</a>
+            </div>
         </div>
     </footer>
 
     <!-- ================= QR CODE MODAL ================= -->
-    <div id="qr-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-md transition-opacity">
+    <div id="qr-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-md">
         <div class="glass-card rounded-3xl p-6 sm:p-8 max-w-sm w-full relative shadow-2xl text-center border border-white/15">
-            <!-- Close button -->
-            <button onclick="toggleQrModal(false)" 
+            <button onclick="toggleQrModal(false)"
                     class="absolute top-4 right-4 text-slate-400 hover:text-white p-2 rounded-xl bg-white/5 hover:bg-white/10 transition-colors"
                     aria-label="Close modal">
                 <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
                 </svg>
             </button>
 
             <h3 data-i18n="modal_qr_title" class="text-lg font-display font-bold text-white mb-1">Scan Digital Card</h3>
-            <p data-i18n="modal_qr_desc" class="text-xs text-slate-400 mb-5">Point your camera to instantly open this card or share it.</p>
+            <p data-i18n="modal_qr_desc" class="text-xs text-slate-400 mb-5">Point your camera to instantly open this portfolio or share it.</p>
 
-            <!-- QR Code container with high contrast -->
             <div class="bg-white p-4 rounded-2xl shadow-inner inline-block mx-auto mb-5">
-                <img id="qr-image" 
-                     src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=https%3A%2F%2Fgregslu.github.io%2F&format=svg" 
+                <img id="qr-image"
+                     src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=https%3A%2F%2Fgregslu.github.io%2F&format=svg"
                      alt="QR Code for gregslu.github.io"
-                     width="200" 
+                     width="200"
                      height="200"
                      class="w-48 h-48 block mx-auto">
             </div>
 
-            <div class="space-y-2">
-                <button onclick="copySiteLink()" 
-                        id="btn-copy-link"
-                        class="w-full py-2.5 px-4 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-medium text-xs transition-all flex items-center justify-center gap-2">
-                    <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
-                    </svg>
-                    <span id="copy-link-text" data-i18n="modal_qr_copy">Copy Website Link</span>
-                </button>
-            </div>
+            <button onclick="copySiteLink()"
+                    class="w-full py-2.5 px-4 rounded-xl bg-sky-400 hover:bg-sky-300 text-slate-950 font-semibold text-xs transition-all flex items-center justify-center gap-2">
+                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/>
+                </svg>
+                <span data-i18n="modal_qr_copy">Copy Website Link</span>
+            </button>
         </div>
     </div>
 
-    <!-- ================= FLOATING TOAST NOTIFICATION ================= -->
-    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-xl bg-slate-900/90 border border-sky-500/30 text-sky-200 text-xs font-medium shadow-2xl backdrop-blur-md opacity-0 pointer-events-none transition-all duration-300 flex items-center gap-2">
-        <svg class="w-4 h-4 text-emerald-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+    <!-- ================= FLOATING TOAST ================= -->
+    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-xl bg-slate-900/95 border border-sky-500/30 text-sky-200 text-xs font-medium shadow-2xl backdrop-blur-md opacity-0 translate-y-2 pointer-events-none transition-all duration-300 flex items-center gap-2">
+        <svg class="w-4 h-4 text-emerald-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
         </svg>
         <span id="toast-message">Copied to clipboard!</span>
     </div>
 
-    <!-- ================= VANILLA JS LOGIC ================= -->
+    <!-- ================= VANILLA JS ================= -->
     <script>
         const EMAIL_ADDRESS = "greg.slusarski@gmail.com";
         const WEBSITE_URL = "https://gregslu.github.io/";
 
-        // Translation dictionary
         const TRANSLATIONS = {
             en: {
+                nav_work: "Shipped Apps",
+                nav_skills: "Tech Stack",
+                nav_hackathons: "Hackathons",
+                nav_contact: "Contact",
+                nav_cta: "Hire Me",
+                status_badge: "Open to Mobile / Flutter Roles & Select Projects",
+                hero_greeting: "Hi, I'm",
                 display_name: "Greg Ślusarski",
-                status_badge: "Available for projects & apps",
-                bio: "Mobile App Developer & Indie Maker. Crafting clean, focused iOS & Android apps with modern native and cross-platform stacks.",
-                btn_email: "Email",
-                btn_qr: "Card QR",
-                creator_of: "Creator of:",
-                apps_count: "3 Live Apps",
+                hero_role: "Flutter & Mobile App Developer (iOS & Android)",
+                bio: "I design, build, and ship production mobile apps end-to-end — from clean Flutter architecture and custom animations to App Store / Google Play releases, monetization, and Gemini AI integrations.",
+                cta_email_me: "Email Me",
+                cta_copy_email: "Copy Email",
+                card_title: "Builder Snapshot",
+                card_subtitle: "Product-minded Engineer",
+                stat_exp_val: "5+ Years",
+                stat_exp: "Experience as Indie Dev",
+                stat_apps: "Shipped Store Apps",
+                stat_platforms: "Cross-Platform",
+                stat_hackathons: "Global Hackathons",
+                stat_langs: "Bilingual Remote",
+                btn_qr: "Share Card / QR",
+                work_eyebrow: "Production Releases",
+                work_title: "Shipped Apps & Case Studies",
+                work_subtitle: "Live on App Store & Google Play",
                 habbbit_desc: "Habit tracker & stopwatch with living pixel-art streaks and deep focus session analytics to keep daily momentum unbroken.",
+                habbbit_pt1: "Built custom pixel-art streak visuals & tactile focus stopwatch",
+                habbbit_pt2: "Integrated RevenueCat subscriptions & shipped for Shipaton 2026",
                 tag_habit_tracker: "Habit Tracker",
                 tag_pixel_art: "Pixel-Art Streaks",
-                tag_stopwatch: "Stopwatch",
                 pomoking_desc: "Distraction-free Pomodoro focus timer crafted for deep work. Master daily productivity, track time blocks, and eliminate burnout.",
+                pomoking_pt1: "Reliable timer & audio synchronization for uninterrupted focus blocks",
+                pomoking_pt2: "Clean, low-friction UX designed for daily deep-work routines",
                 tag_pomodoro: "Pomodoro",
                 tag_focus_timer: "Focus Timer",
                 tag_productivity: "Productivity",
+                btn_google_play: "Google Play",
                 movie_desc: "AI-driven movie and television show discovery assistant powered by Google Gemini AI and TVMaze scheduling.",
+                swohz_pt1: "Personalized recommendations via Google Gemini AI prompts",
+                swohz_pt2: "Live episode schedules & metadata synced with TVMaze API",
                 tag_discovery: "Discovery",
+                skills_eyebrow: "Core Competencies",
+                skills_title: "Tech Stack & Engineering Focus",
+                skill_mobile_title: "Mobile Engineering",
+                skill_mobile_desc: "Building responsive, 60fps cross-platform apps with maintainable state management and native polish.",
+                skill_ai_title: "AI, APIs & Monetization",
+                skill_ai_desc: "Connecting mobile clients to LLM workflows, third-party REST APIs, and in-app subscription infrastructure.",
+                skill_ship_title: "Product & Delivery",
+                skill_ship_desc: "Full ownership from concept and UI polish to store review, release pipelines, and product landing pages.",
+                hackathons_eyebrow: "Rapid Prototyping",
                 hackathons_title: "Hackathons & Challenges",
-                hackathons_count: "Participant",
                 shipaton_badge: "Participant",
-                shipaton_desc: "Participated in <a href=\"https://revenuecat-shipaton-2026.devpost.com/\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-red-300 hover:underline font-medium\">RevenueCat Shipaton 2026</a> with <a href=\"https://devpost.com/software/habit-tracker-habbbit\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-white hover:text-red-300 hover:underline font-medium\">Habit Tracker - Habbbit</a>, launching and monetizing a focus and living pixel-art streak tracker for mobile.",
-                shipaton_project_btn: "View Habbbit on Devpost",
+                shipaton_desc: "Shipped and monetized <a href=\"https://devpost.com/software/habit-tracker-habbbit\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-white hover:text-red-300 underline decoration-white/30\">Habit Tracker - Habbbit</a> with RevenueCat subscriptions under competition deadlines.",
+                shipaton_project_btn: "View Submission →",
                 xprize_badge: "Participant",
-                xprize_desc: "Participated in the global <span class=\"text-purple-300 font-medium\">Build with Gemini XPRIZE</span> competition on Devpost, developing AI-driven solutions powered by Google Gemini.",
+                xprize_desc: "Built AI-driven solutions powered by Google Gemini in the global Build with Gemini XPRIZE competition on Devpost.",
+                xprize_link: "View Challenge →",
+                contact_eyebrow: "Let's Connect",
+                contact_title: "Looking for a Flutter / Mobile Developer?",
+                contact_desc: "I'm open to full-time mobile engineering roles, product teams, and select freelance builds. Reach out directly by email or grab my contact card below.",
                 vcard_title: "Save Digital Contact",
-                vcard_desc: "Download vCard (.vcf) directly to your phone contacts.",
+                vcard_desc: "Download vCard (.vcf) directly to your phone or scan QR.",
                 vcard_btn: "Save Contact (.vcf)",
                 footer_copy: "© 2026 Greg Ślusarski. All rights reserved.",
                 modal_qr_title: "Scan Digital Card",
-                modal_qr_desc: "Point your camera to instantly open this card or share it.",
+                modal_qr_desc: "Point your camera to instantly open this portfolio or share it.",
                 modal_qr_copy: "Copy Website Link",
                 toast_email: "Email copied: ",
                 toast_link: "Site link copied to clipboard!",
                 toast_vcard: "Downloaded contact card (.vcf)"
             },
             pl: {
+                nav_work: "Aplikacje",
+                nav_skills: "Technologie",
+                nav_hackathons: "Hackathony",
+                nav_contact: "Kontakt",
+                nav_cta: "Zatrudnij mnie",
+                status_badge: "Otwarty na role Mobile / Flutter i wybrane projekty",
+                hero_greeting: "Cześć, jestem",
                 display_name: "Grzegorz Ślusarski",
-                status_badge: "Dostępny do projektów i aplikacji",
-                bio: "Programista aplikacji mobilnych i indie maker. Tworzę dopracowane, nowoczesne aplikacje na iOS i Androida w oparciu o natywne i wieloplatformowe technologie.",
-                btn_email: "Email",
-                btn_qr: "Kod QR",
-                creator_of: "Twórca:",
-                apps_count: "3 aktywne aplikacje",
+                hero_role: "Programista Flutter & Mobile (iOS & Android)",
+                bio: "Projektuję, programuję i publikuję produkcyjne aplikacje mobilne end-to-end — od czystej architektury we Flutterze i płynnych animacji po wydania w App Store i Google Play, monetyzację oraz integracje z Gemini AI.",
+                cta_email_me: "Napisz email",
+                cta_copy_email: "Kopiuj email",
+                card_title: "Podsumowanie",
+                card_subtitle: "Product-minded Engineer",
+                stat_exp_val: "5+ lat",
+                stat_exp: "Doświadczenia jako Indie Dev",
+                stat_apps: "Wydane aplikacje",
+                stat_platforms: "Wieloplatformowo",
+                stat_hackathons: "Globalne hackathony",
+                stat_langs: "Dwujęzyczny (Remote)",
+                btn_qr: "Udostępnij / QR",
+                work_eyebrow: "Wdrożenia produkcyjne",
+                work_title: "Wydane aplikacje i projekty",
+                work_subtitle: "Dostępne w App Store i Google Play",
                 habbbit_desc: "Aplikacja do nawyków ze stoperem, pikselowymi seriami i analityką sesji skupienia, pomagająca utrzymać codzienny rytm.",
+                habbbit_pt1: "Autorskie pikselowe serie postępów i dopracowany stoper skupienia",
+                habbbit_pt2: "Integracja subskrypcji RevenueCat i start w konkursie Shipaton 2026",
                 tag_habit_tracker: "Śledzenie nawyków",
                 tag_pixel_art: "Pikselowe serie",
-                tag_stopwatch: "Stoper",
                 pomoking_desc: "Przejrzysty stoper Pomodoro stworzony do pracy w skupieniu. Zwiększaj produktywność, planuj bloki czasowe i unikaj wypalenia.",
+                pomoking_pt1: "Niezawodna synchronizacja timera i dźwięku dla niezakłóconych sesji",
+                pomoking_pt2: "Minimalistyczny UX zaprojektowany pod codzienne bloki deep-work",
                 tag_pomodoro: "Pomodoro",
                 tag_focus_timer: "Stoper skupienia",
                 tag_productivity: "Produktywność",
+                btn_google_play: "Google Play",
                 movie_desc: "Inteligentny asystent rekomendacji filmów i seriali wykorzystujący sztuczną inteligencję Google Gemini oraz ramówkę TVMaze.",
+                swohz_pt1: "Spersonalizowane rekomendacje oparte o prompty Google Gemini AI",
+                swohz_pt2: "Aktualne harmonogramy emisji i metadane z TVMaze API",
                 tag_discovery: "Rekomendacje",
+                skills_eyebrow: "Kompetencje",
+                skills_title: "Stack technologiczny i specjalizacja",
+                skill_mobile_title: "Inżynieria Mobile",
+                skill_mobile_desc: "Tworzenie responsywnych aplikacji 60fps z czytelnym zarządzaniem stanem i natywnym wyczuciem.",
+                skill_ai_title: "AI, API i Monetyzacja",
+                skill_ai_desc: "Łączenie aplikacji mobilnych z modelami LLM, zewnętrznymi REST API oraz infrastrukturą subskrypcji.",
+                skill_ship_title: "Produkt i Dostarczanie",
+                skill_ship_desc: "Pełna odpowiedzialność: od koncepcji i dopracowania UI po proces review w sklepach i strony produktowe.",
+                hackathons_eyebrow: "Szybkie prototypowanie",
                 hackathons_title: "Hackathony i konkursy",
-                hackathons_count: "Uczestnik",
                 shipaton_badge: "Uczestnik",
-                shipaton_desc: "Uczestnik konkursu <a href=\"https://revenuecat-shipaton-2026.devpost.com/\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-red-300 hover:underline font-medium\">RevenueCat Shipaton 2026</a> z aplikacją <a href=\"https://devpost.com/software/habit-tracker-habbbit\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-white hover:text-red-300 hover:underline font-medium\">Habit Tracker - Habbbit</a> na platformie Devpost.",
-                shipaton_project_btn: "Zobacz Habbbit na Devpost",
+                shipaton_desc: "Stworzenie i monetyzacja <a href=\"https://devpost.com/software/habit-tracker-habbbit\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-white hover:text-red-300 underline decoration-white/30\">Habit Tracker - Habbbit</a> z subskrypcjami RevenueCat w ramach konkursu.",
+                shipaton_project_btn: "Zobacz projekt →",
                 xprize_badge: "Uczestnik",
-                xprize_desc: "Uczestnik globalnego konkursu <span class=\"text-purple-300 font-medium\">Build with Gemini XPRIZE</span> na platformie Devpost, tworzący innowacyjne rozwiązania oparte o Google Gemini.",
+                xprize_desc: "Budowa rozwiązań opartych o Google Gemini w globalnym konkursie Build with Gemini XPRIZE na Devpost.",
+                xprize_link: "Zobacz konkurs →",
+                contact_eyebrow: "Kontakt",
+                contact_title: "Szukasz programisty Flutter / Mobile?",
+                contact_desc: "Jestem otwarty na pełnoetatowe role mobile, współpracę z zespołami produktowymi oraz wybrane projekty. Napisz bezpośrednio lub zapisz wizytówkę.",
                 vcard_title: "Zapisz wizytówkę",
-                vcard_desc: "Pobierz plik vCard (.vcf) bezpośrednio do kontaktów w telefonie.",
+                vcard_desc: "Pobierz plik vCard (.vcf) na telefon lub zeskanuj kod QR.",
                 vcard_btn: "Zapisz kontakt (.vcf)",
                 footer_copy: "© 2026 Greg Ślusarski. Wszelkie prawa zastrzeżone.",
                 modal_qr_title: "Zeskanuj wizytówkę",
-                modal_qr_desc: "Skieruj aparat telefonu, aby otworzyć wizytówkę lub ją udostępnić.",
+                modal_qr_desc: "Skieruj aparat telefonu, aby otworzyć portfolio lub je udostępnić.",
                 modal_qr_copy: "Kopiuj link do strony",
                 toast_email: "Skopiowano adres email: ",
                 toast_link: "Skopiowano link do schowka!",
@@ -702,110 +907,78 @@
 
         let currentLang = 'en';
 
-        // Language switcher logic
         function setLanguage(lang) {
             if (!TRANSLATIONS[lang]) return;
             currentLang = lang;
             document.documentElement.lang = lang;
-            try {
-                localStorage.setItem('preferred_lang', lang);
-            } catch (e) {}
+            try { localStorage.setItem('preferred_lang', lang); } catch (e) {}
 
-            // Update DOM text
             const dict = TRANSLATIONS[lang];
             document.querySelectorAll('[data-i18n]').forEach(el => {
                 const key = el.getAttribute('data-i18n');
-                if (dict[key]) {
-                    el.innerHTML = dict[key];
-                }
+                if (dict[key]) el.innerHTML = dict[key];
             });
 
-            // Update UI buttons state
             const btnEn = document.getElementById('lang-btn-en');
             const btnPl = document.getElementById('lang-btn-pl');
+            const activeCls = "inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-mono font-medium transition-all bg-sky-500/20 text-sky-300 border border-sky-500/30";
+            const inactiveCls = "inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-mono font-medium transition-all text-slate-400 hover:text-white border border-transparent";
             if (btnEn && btnPl) {
-                if (lang === 'en') {
-                    btnEn.className = "inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-medium transition-all duration-200 bg-sky-500/20 text-sky-300 border border-sky-500/30";
-                    btnPl.className = "inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-medium transition-all duration-200 text-slate-400 hover:text-slate-200 border border-transparent";
-                } else {
-                    btnPl.className = "inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-medium transition-all duration-200 bg-sky-500/20 text-sky-300 border border-sky-500/30";
-                    btnEn.className = "inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-medium transition-all duration-200 text-slate-400 hover:text-slate-200 border border-transparent";
-                }
+                btnEn.className = lang === 'en' ? activeCls : inactiveCls;
+                btnPl.className = lang === 'pl' ? activeCls : inactiveCls;
             }
         }
 
-        // Toast trigger helper
         function showToast(message) {
             const toast = document.getElementById('toast');
-            const toastMsg = document.getElementById('toast-message');
-            toastMsg.textContent = message;
+            document.getElementById('toast-message').textContent = message;
             toast.classList.remove('opacity-0', 'translate-y-2');
             toast.classList.add('opacity-100', 'translate-y-0');
-
             setTimeout(() => {
                 toast.classList.remove('opacity-100', 'translate-y-0');
                 toast.classList.add('opacity-0', 'translate-y-2');
             }, 2500);
         }
 
-        // Copy email to clipboard
+        function copyText(text, successMsg) {
+            if (navigator.clipboard && window.isSecureContext) {
+                navigator.clipboard.writeText(text).then(() => showToast(successMsg)).catch(() => fallbackCopy(text, successMsg));
+            } else {
+                fallbackCopy(text, successMsg);
+            }
+        }
+
         function copyEmailToClipboard() {
-            const msg = (TRANSLATIONS[currentLang]?.toast_email || "Email copied: ") + EMAIL_ADDRESS;
-            if (navigator.clipboard && window.isSecureContext) {
-                navigator.clipboard.writeText(EMAIL_ADDRESS).then(() => {
-                    showToast(msg);
-                }).catch(() => fallbackCopy(EMAIL_ADDRESS, msg));
-            } else {
-                fallbackCopy(EMAIL_ADDRESS, msg);
-            }
+            copyText(EMAIL_ADDRESS, (TRANSLATIONS[currentLang]?.toast_email || "Email copied: ") + EMAIL_ADDRESS);
         }
 
-        // Copy site link
         function copySiteLink() {
-            const msg = TRANSLATIONS[currentLang]?.toast_link || "Site link copied to clipboard!";
-            if (navigator.clipboard && window.isSecureContext) {
-                navigator.clipboard.writeText(WEBSITE_URL).then(() => {
-                    showToast(msg);
-                    toggleQrModal(false);
-                }).catch(() => fallbackCopy(WEBSITE_URL, msg));
-            } else {
-                fallbackCopy(WEBSITE_URL, msg);
-                toggleQrModal(false);
-            }
+            copyText(WEBSITE_URL, TRANSLATIONS[currentLang]?.toast_link || "Site link copied to clipboard!");
+            toggleQrModal(false);
         }
 
-        // Fallback copy for environments without navigator.clipboard
         function fallbackCopy(text, successMsg) {
-            const textArea = document.createElement("textarea");
-            textArea.value = text;
-            textArea.style.position = "fixed";
-            textArea.style.left = "-999999px";
-            textArea.style.top = "-999999px";
-            document.body.appendChild(textArea);
-            textArea.focus();
-            textArea.select();
+            const ta = document.createElement("textarea");
+            ta.value = text;
+            ta.style.position = "fixed";
+            ta.style.left = "-999999px";
+            document.body.appendChild(ta);
+            ta.select();
             try {
                 document.execCommand('copy');
                 showToast(successMsg);
             } catch (err) {
                 window.location.href = "mailto:" + EMAIL_ADDRESS;
             }
-            document.body.removeChild(textArea);
+            document.body.removeChild(ta);
         }
 
-        // QR Modal Toggle
         function toggleQrModal(show) {
             const modal = document.getElementById('qr-modal');
-            if (show) {
-                modal.classList.remove('hidden');
-                document.body.classList.add('overflow-hidden');
-            } else {
-                modal.classList.add('hidden');
-                document.body.classList.remove('overflow-hidden');
-            }
+            modal.classList.toggle('hidden', !show);
+            document.body.classList.toggle('overflow-hidden', show);
         }
 
-        // Close modal on escape key or clicking backdrop
         window.addEventListener('keydown', (e) => {
             if (e.key === 'Escape') toggleQrModal(false);
         });
@@ -813,14 +986,13 @@
             if (e.target.id === 'qr-modal') toggleQrModal(false);
         });
 
-        // Download vCard (.vcf)
         function downloadVCard() {
             const vCardData = [
                 'BEGIN:VCARD',
                 'VERSION:3.0',
                 'FN:Greg Ślusarski',
                 'N:Ślusarski;Greg;;;',
-                'TITLE:Mobile App Developer & Indie Maker',
+                'TITLE:Flutter & Mobile App Developer',
                 'EMAIL;TYPE=INTERNET,HOME:' + EMAIL_ADDRESS,
                 'URL;TYPE=WORK:' + WEBSITE_URL,
                 'URL;TYPE=GitHub:https://github.com/gregslu',
@@ -839,7 +1011,7 @@
             showToast(TRANSLATIONS[currentLang]?.toast_vcard || "Downloaded contact card (.vcf)");
         }
 
-        // Mouse glow movement (desktop)
+        // Desktop cursor glow
         const glow = document.getElementById('cursor-glow');
         if (glow && window.matchMedia('(pointer: fine)').matches) {
             window.addEventListener('pointermove', (e) => {
@@ -848,12 +1020,28 @@
             });
         }
 
-        // Initialize preferred language
+        // Scroll reveal animations
+        const revealEls = document.querySelectorAll('.reveal');
+        if ('IntersectionObserver' in window) {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.12 });
+            revealEls.forEach(el => observer.observe(el));
+        } else {
+            revealEls.forEach(el => el.classList.add('active'));
+        }
+
+        // Init language
         (function initLanguage() {
             let initialLang = 'en';
             try {
                 const stored = localStorage.getItem('preferred_lang');
-                if (stored && (stored === 'en' || stored === 'pl')) {
+                if (stored === 'en' || stored === 'pl') {
                     initialLang = stored;
                 } else if (navigator.language && navigator.language.toLowerCase().startsWith('pl')) {
                     initialLang = 'pl';
